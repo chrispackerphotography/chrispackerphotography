@@ -1,17 +1,24 @@
 const fs = require('fs');
 const path = require('path');
 
-const token = process.env.IG_ACCESS_TOKEN;
+const rawToken = (process.env.IG_ACCESS_TOKEN || '').trim();
+// Automatically strips any accidental URL prefix if someone pasted a full link
+const token = rawToken.includes('access_token=')
+  ? rawToken.split('access_token=').pop().split('&')[0]
+  : rawToken;
 
 async function run() {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const url = 'https://instagram.com' + fields + '&limit=8&access_token=' + token;
+  const apiUrl = new URL('https://instagram.com');
+  apiUrl.searchParams.set('fields', fields);
+  apiUrl.searchParams.set('limit', '8');
+  apiUrl.searchParams.set('access_token', token);
 
-  const res = await fetch(url);
+  const res = await fetch(apiUrl.toString());
   const data = await res.json();
 
   if (data.error) {
-    console.error('Instagram API Error:', data.error);
+    console.error('Instagram API Error:', JSON.stringify(data.error));
     process.exit(1);
   }
 
@@ -46,8 +53,10 @@ async function run() {
   fs.writeFileSync(path.join(dataDir, 'instagram.json'), JSON.stringify(posts, null, 2));
   console.log('Downloaded ' + posts.length + ' posts.');
 
-  const refreshUrl = 'https://instagram.com' + token;
-  const refreshRes = await fetch(refreshUrl);
+  const refreshUrl = new URL('https://instagram.com');
+  refreshUrl.searchParams.set('grant_type', 'ig_refresh_token');
+  refreshUrl.searchParams.set('access_token', token);
+  const refreshRes = await fetch(refreshUrl.toString());
   const refreshData = await refreshRes.json();
   if (refreshData.access_token) {
     console.log('Token verified/refreshed successfully.');
