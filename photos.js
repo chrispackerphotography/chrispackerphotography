@@ -15,7 +15,7 @@
    - price is optional per photo (falls back to the group price), e.g.
      price: '£20'. Write it exactly as you want it shown.
    - stock: false marks a photo as out of stock. The site then shows
-     "Out of stock · enquire if desired". Leave it out when in stock.
+     "Currently out of Stock · Reach out for Availability". Leave it out when in stock.
    - orientation: 'landscape' for wide photos (leave out for portrait).
      Small landscape = 8 × 6 in photo (4:3). Large landscape = 10 × 8 in (5:4).
      Framed photos are shown uncropped: portrait 2:3, landscape 3:2.
