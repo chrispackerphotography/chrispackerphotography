@@ -156,3 +156,10 @@ body.lb-open { overflow: hidden; }
 .markets li { display: grid; gap: .15rem; }
 .markets .date { font: 1.1rem var(--serif); }
 .markets .where { font-size: .88rem; color: #b9c4b2; }
+
+/* Gallery: rows read left to right (for popularity order) + Show more */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(1.5rem, 3vw, 2.75rem); align-items: end; }
+.grid li { break-inside: auto; margin-bottom: 0; }
+.grid li.collapsed { display: none; }
+.more { display: block; margin: 2.5rem auto 0; }
+.more[hidden] { display: none; }
