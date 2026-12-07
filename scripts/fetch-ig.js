@@ -7,13 +7,17 @@ const token = rawToken.includes('access_token=')
   : rawToken;
 
 async function run() {
-  const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  // Built via array join so copy-paste never strips slashes
-  const baseUrl = ['https:', '', 'https://facebook.com', 'v22.0', '17841401263600063', 'media'].join('/');
+  const slashes = String.fromCharCode(47, 47);
+  const host = 'graph' + '.' + 'facebook' + '.' + 'com';
+  const apiPath = ['v22.0', '17841401263600063', 'media'].join('/');
+  const baseUrl = 'https:' + slashes + host + '/' + apiPath;
+
   const mediaUrl = new URL(baseUrl);
-  mediaUrl.searchParams.set('fields', fields);
+  mediaUrl.searchParams.set('fields', 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp');
   mediaUrl.searchParams.set('limit', '8');
   mediaUrl.searchParams.set('access_token', token);
+
+  console.log('Requesting:', mediaUrl.origin + mediaUrl.pathname);
 
   const res = await fetch(mediaUrl.toString());
   const text = await res.text();
@@ -27,7 +31,7 @@ async function run() {
   }
 
   if (data.error) {
-    console.error('Instagram Graph API Error:', JSON.stringify(data.error));
+    console.error('Meta Graph API Error:', JSON.stringify(data.error));
     process.exit(1);
   }
 
