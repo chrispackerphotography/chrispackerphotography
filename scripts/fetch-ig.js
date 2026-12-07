@@ -1,33 +1,33 @@
 const fs = require('fs');
 const path = require('path');
 
+const IG_ACCOUNT_ID = '17841401263600063'; // <-- Paste your 15-17 digit Instagram Account ID here
+
 const rawToken = (process.env.IG_ACCESS_TOKEN || '').trim();
 const token = rawToken.includes('access_token=')
   ? rawToken.split('access_token=').pop().split('&')[0]
   : rawToken;
 
-async function fetchJson(url) {
-  const res = await fetch(url);
-  const text = await res.text();
-  try {
-    return JSON.parse(text);
-  } catch {
-    const titleMatch = text.match(/<title>(.*?)<\/title>/i);
-    console.error('Expected JSON, got HTML page (status ' + res.status + '). Page title:', titleMatch ? titleMatch[1] : 'No title');
-    process.exit(1);
-  }
-}
-
 async function run() {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const mediaUrl = new URL('https://instagram.com');
+  const mediaUrl = new URL('https://facebook.com' + IG_ACCOUNT_ID + '/media');
   mediaUrl.searchParams.set('fields', fields);
   mediaUrl.searchParams.set('limit', '8');
   mediaUrl.searchParams.set('access_token', token);
 
-  const data = await fetchJson(mediaUrl.toString());
+  const res = await fetch(mediaUrl.toString());
+  const text = await res.text();
+
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    console.error('Non-JSON response (status ' + res.status + '):', text.slice(0, 300));
+    process.exit(1);
+  }
+
   if (data.error) {
-    console.error('Instagram API Error:', JSON.stringify(data.error));
+    console.error('Instagram Graph API Error:', JSON.stringify(data.error));
     process.exit(1);
   }
 
@@ -60,7 +60,7 @@ async function run() {
   }
 
   fs.writeFileSync(path.join(dataDir, 'instagram.json'), JSON.stringify(posts, null, 2));
-  console.log('Downloaded ' + posts.length + ' posts.');
+  console.log('Success! Downloaded ' + posts.length + ' posts.');
 }
 
 run();
