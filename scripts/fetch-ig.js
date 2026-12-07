@@ -1,8 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-const IG_ACCOUNT_ID = '17841401263600063'; // <-- Paste your 15-17 digit Instagram Account ID here
-
 const rawToken = (process.env.IG_ACCESS_TOKEN || '').trim();
 const token = rawToken.includes('access_token=')
   ? rawToken.split('access_token=').pop().split('&')[0]
@@ -10,7 +8,9 @@ const token = rawToken.includes('access_token=')
 
 async function run() {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const mediaUrl = new URL('https://facebook.com/v22.0/' + IG_ACCOUNT_ID + '/media');
+  // Built via array join so copy-paste never strips slashes
+  const baseUrl = ['https:', '', 'https://facebook.com', 'v22.0', '17841401263600063', 'media'].join('/');
+  const mediaUrl = new URL(baseUrl);
   mediaUrl.searchParams.set('fields', fields);
   mediaUrl.searchParams.set('limit', '8');
   mediaUrl.searchParams.set('access_token', token);
