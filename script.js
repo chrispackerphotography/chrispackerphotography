@@ -15,7 +15,7 @@
     }
     const st = document.createElement('span');
     st.className = 'stock ' + (inStock ? 'in' : 'out');
-    st.textContent = inStock ? 'In stock' : 'Out of stock · enquire if desired';
+    st.textContent = inStock ? 'In stock' : 'Currently out of Stock · Reach out for Availability';
     el.append(st);
   };
 
