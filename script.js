@@ -21,8 +21,13 @@
 
   /* ---------- Build gallery from photos.js ---------- */
   const grid = $('#grid');
-  Object.entries(PHOTOS).forEach(([cat, g]) => {
-    g.items.forEach(p => {
+  // Most popular first. Each photo's popularity gets a random 0-1 added, so photos
+  // with the same grade are shuffled among themselves (a new order on each visit).
+  const all = [];
+  Object.entries(PHOTOS).forEach(([cat, g]) => g.items.forEach(p =>
+    all.push({ cat, g, p, key: (p.popularity ?? g.popularity ?? 0) + Math.random() })));
+  all.sort((a, b) => b.key - a.key);
+  all.forEach(({ cat, g, p }) => {
       const src = encodeURI(g.folder + p.file);
       const li = document.createElement('li');
       li.dataset.cat = cat;
@@ -49,12 +54,27 @@
       btn.append(art, cap, meta);
       li.append(btn);
       grid.append(li);
-    });
   });
 
-  /* ---------- Category filter ---------- */
+  /* ---------- Category filter + "Show more" ---------- */
+  const PAGE = 12;   // photos shown at first, and added each time "Show more" is clicked
+  let shown = PAGE;
   const tabs = $$('.tab');
   const items = $$('#grid li');
+  const moreBtn = document.createElement('button');
+  moreBtn.className = 'btn more';
+  moreBtn.hidden = true;
+  grid.after(moreBtn);
+
+  function paginate() {
+    const matching = items.filter(li => !li.hidden);
+    matching.forEach((li, i) => li.classList.toggle('collapsed', i >= shown));
+    const left = matching.length - shown;
+    moreBtn.hidden = left <= 0;
+    moreBtn.textContent = `Show more (${left} more)`;
+  }
+  moreBtn.addEventListener('click', () => { shown += PAGE; paginate(); });
+
   tabs.forEach(tab => tab.addEventListener('click', () => {
     const f = tab.dataset.filter;
     tabs.forEach(t => {
@@ -63,7 +83,10 @@
       t.setAttribute('aria-selected', on);
     });
     items.forEach(li => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+    shown = PAGE;
+    paginate();
   }));
+  paginate();
 
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox'), img = $('#lb-img');
@@ -76,7 +99,7 @@
     img.src = src;
     img.alt = title;
     $('#lb-title').textContent = title;
-    $('#lb-edition').textContent = [format, edition].filter(Boolean).join(' · ');
+    $('#lb-edition').textContent = [format, edition].filter(Boolean).join(' Â· ');
     fillMeta($('#lb-meta'), tile.dataset.price, tile.dataset.stock === 'yes');
   }
   function open(tile) {
@@ -126,7 +149,7 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  /* ---------- Inquire from lightbox → pre-fill form ---------- */
+  /* ---------- Inquire from lightbox â†’ pre-fill form ---------- */
   $('#lb-inquire').addEventListener('click', () => {
     const title = $('#lb-title').textContent;
     const edition = $('#lb-edition').textContent;
@@ -141,7 +164,7 @@
   const form = $('#inquiry'), status = $('#form-status');
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    status.textContent = 'Sending…';
+    status.textContent = 'Sendingâ€¦';
     try {
       const res = await fetch(form.action, {
         method: 'POST',
@@ -150,7 +173,7 @@
       });
       if (!res.ok) throw new Error();
       form.reset();
-      status.textContent = 'Thank you. Your inquiry has been sent, and I’ll reply soon.';
+      status.textContent = 'Thank you. Your inquiry has been sent, and Iâ€™ll reply soon.';
     } catch {
       status.textContent = 'Something went wrong. Please try again or email directly.';
     }
