@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Packer Photography — Fine Art Prints</title>
+<link rel="icon" href="images/logo.png">
+<meta name="description" content="Limited edition fine-art photography prints.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">Chris Packer Photography</a>
+  <nav aria-label="Primary">
+    <a href="#gallery">Gallery</a>
+    <a href="#prints">Prints &amp; Framing</a>
+    <a href="#about">About</a>
+    <a href="#inquire">Inquire</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-in" id="about">
+      <h1>Chris Packer<span>Photography</span></h1>
+      <img class="hero-logo" src="images/logo.png" alt="Chris Packer Photography logo: a fox cub inside a white circle">
+      <div class="hero-about">
+        <p>I’m Chris, a wildlife photographer based in Essex. I spend my time outdoors, watching and waiting for the quiet, unguarded moments when an animal forgets I’m there.</p>
+        <p>Every framed piece is one of a kind. I find vintage, second-hand frames, clean them up and pair each one with the wildlife photograph that suits it best, so the frame has a story of its own before it reaches your wall.</p>
+        <p>I also offer small and large prints in a white mount, ready to frame at home.</p>
+        <a class="hero-cta" href="#gallery">View the gallery &darr;</a>
+      </div>
+
+      <div class="markets">
+        <h2>Upcoming markets</h2>
+        <!-- Edit, add or delete the <li> lines below. Delete a line once the market has passed. -->
+        <ul>
+          <li><span class="date">Sat 13 March</span><span class="where">Market name, Town</span></li>
+          <li><span class="date">Sun 11 April</span><span class="where">Market name, Town</span></li>
+          <li><span class="date">Sat 15 May</span><span class="where">Market name, Town</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="gallery" aria-labelledby="gallery-h">
+    <h2 id="gallery-h">Gallery</h2>
+    <div class="tabs" role="tablist" aria-label="Filter by series">
+      <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="tab" data-filter="small" role="tab" aria-selected="false">Small</button>
+      <button class="tab" data-filter="large" role="tab" aria-selected="false">Large</button>
+      <button class="tab" data-filter="framed" role="tab" aria-selected="false">Framed</button>
+    </div>
+
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section id="instagram" aria-labelledby="insta-h">
+    <h2 id="insta-h">Latest on Instagram</h2>
+    <!-- Option A: paste a feed-widget embed (Behold, SnapWidget, etc.) here and delete the tiles below.
+         Option B: keep these 6 hand-picked tiles and swap the images. -->
+    <div class="insta" id="insta-embed">
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-1.webp" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-2.webp" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-3.webp" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-4.webp" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-5.webp" alt="" loading="lazy"></a>
+      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-6.webp" alt="" loading="lazy"></a>
+    </div>
+    <a class="insta-link" href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener">@yourhandle &nearr;</a>
+  </section>
+
+  <!-- PRINTS & FRAMING -->
+  <section id="prints" aria-labelledby="prints-h">
+    <h2 id="prints-h">Prints &amp; Framing</h2>
+    <div class="cols">
+      <div>
+        <h3>Small</h3>
+        <p><strong>6 × 8 in print</strong><br>in a white 8 × 10 in mount. Fits a standard 8 × 10 in frame.</p>
+      </div>
+      <div>
+        <h3>Large</h3>
+        <p><strong>8 × 10 in print</strong><br>in a white 10 × 12 in mount. Fits a 10 × 12 in frame.</p>
+      </div>
+      <div>
+        <h3>Framed</h3>
+        <p><strong>One of a kind</strong><br>Each framed print is unique, photographed exactly as it is, so the piece you see is the piece you receive.</p>
+      </div>
+    </div>
+    <p class="note">Small and large prints are archival pigment prints on cotton-rag paper, signed and numbered, with a certificate of authenticity.</p>
+  </section>
+
+  <!-- INQUIRE -->
+  <section id="inquire" aria-labelledby="inquire-h">
+    <h2 id="inquire-h">Inquire</h2>
+    <form id="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label>Name <input type="text" name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>Print <input type="text" id="print" name="print" placeholder="Title of the print you’re interested in"></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button type="submit" class="btn">Send inquiry</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">© <span id="year"></span> Chris Packer Photography</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Print viewer" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-nav prev" aria-label="Previous">&#8249;</button>
+  <button class="lb-nav next" aria-label="Next">&#8250;</button>
+  <figure>
+    <span class="art" id="lb-art"><img id="lb-img" src="" alt=""></span>
+    <figcaption>
+      <h3 id="lb-title"></h3>
+      <p id="lb-edition"></p>
+      <p id="lb-meta" class="meta"></p>
+      <button class="btn" id="lb-inquire">Inquire About This Print</button>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="photos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
