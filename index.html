@@ -46,20 +46,93 @@
     </div>
   </div>
 
-  <!-- INSTAGRAM -->
+ <!-- INSTAGRAM -->
   <section id="instagram" aria-labelledby="insta-h">
     <h2 id="insta-h">Latest on Instagram</h2>
-    <!-- Option A: paste a feed-widget embed (Behold, SnapWidget, etc.) here and delete the tiles below.
-         Option B: keep these 6 hand-picked tiles and swap the images. -->
-    <div class="insta" id="insta-embed">
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-1.webp" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-2.webp" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-3.webp" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-4.webp" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-5.webp" alt="" loading="lazy"></a>
-      <a href="https://www.instagram.com/yourhandle/" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/insta-6.webp" alt="" loading="lazy"></a>
-    </div>
+
+    <style>
+      .ig-grid-4x2 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 768px) {
+        .ig-grid-4x2 {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 8px;
+        }
+      }
+      .ig-card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: #111;
+        display: block;
+        text-decoration: none;
+      }
+      .ig-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .ig-card:hover img {
+        transform: scale(1.04);
+      }
+      .ig-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        display: flex;
+        align-items: flex-end;
+        padding: 14px;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+      .ig-card:hover .ig-overlay {
+        opacity: 1;
+      }
+      .ig-overlay p {
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    </style>
+
+    <div class="ig-grid-4x2" id="insta-embed"></div>
+
     <a class="insta-link" href="https://www.instagram.com/chrispackerphotography/" target="_blank" rel="noopener">@chrispackerphotography &nearr;</a>
+
+    <script>
+      fetch('data/instagram.json')
+        .then(res => res.json())
+        .then(posts => {
+          const container = document.getElementById('insta-embed');
+          posts.slice(0, 8).forEach(post => {
+            const safeCaption = (post.caption || 'View on Instagram')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+            // Remove leading slash if present so relative paths work cleanly on any subpath
+            const imgPath = post.image.replace(/^\//, '');
+            container.innerHTML += `
+              <a href="${post.permalink}" target="_blank" rel="noopener" class="ig-card" aria-label="View on Instagram">
+                <img src="${imgPath}" alt="${safeCaption.slice(0, 80)}" loading="lazy">
+                <div class="ig-overlay">
+                  <p>${safeCaption}</p>
+                </div>
+              </a>
+            `;
+          });
+        })
+        .catch(err => console.error('Could not load Instagram feed:', err));
+    </script>
   </section>
   
   <!-- GALLERY -->
