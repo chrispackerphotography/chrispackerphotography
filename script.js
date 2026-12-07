@@ -57,7 +57,7 @@
   });
 
   /* ---------- Category filter + "Show more" ---------- */
-  const PAGE = 12;   // photos shown at first, and added each time "Show more" is clicked
+  const PAGE = 18;   // photos shown at first, and added each time "Show more" is clicked
   let shown = PAGE;
   const tabs = $$('.tab');
   const items = $$('#grid li');
