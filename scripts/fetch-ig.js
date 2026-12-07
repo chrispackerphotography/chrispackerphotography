@@ -10,7 +10,7 @@ const token = rawToken.includes('access_token=')
 
 async function run() {
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const mediaUrl = new URL('https://facebook.com' + IG_ACCOUNT_ID + '/media');
+  const mediaUrl = new URL('https://facebook.com/v22.0/' + IG_ACCOUNT_ID + '/media');
   mediaUrl.searchParams.set('fields', fields);
   mediaUrl.searchParams.set('limit', '8');
   mediaUrl.searchParams.set('access_token', token);
