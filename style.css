@@ -163,3 +163,6 @@ body.lb-open { overflow: hidden; }
 .grid li.collapsed { display: none; }
 .more { display: block; margin: 2.5rem auto 0; }
 .more[hidden] { display: none; }
+
+/* Lightbox: light text on the dark green background */
+.lightbox { color: var(--on-green); }
