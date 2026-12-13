@@ -7,11 +7,15 @@
 <link rel="icon" href="images/logo.png">
 <meta name="description" content="Limited edition fine-art photography prints.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css">
 </head>
 <body>
 
+
 <header class="site-header">
-  <a class="brand" href="#top">Chris Packer Photography</a>
+  <a class="brand" href="#top">
+    <img src="images/logo.png" alt="Chris Packer — Wildlife Photography">
+  </a>
   <nav aria-label="Primary">
     <a href="#about">About</a>
     <a href="#instagram">Instagram</a>
@@ -24,16 +28,37 @@
 <main id="top">
   <div class="hero">
     <div class="hero-in" id="about">
-      <h1>Chris Packer<span>Wildlife Photographer</span></h1>
-      <img class="hero-logo" src="images/logo.png" alt="Chris Packer Photography logo: a fox cub inside a white circle">
-      <div class="hero-about">
-        <p>Hello! I’m Chris, a wildlife photographer based in Westcliff-on-Sea, Essex. Welcome to my gallery of photos and prints that I have been working on and exhibiting at local craft markets over the last couple of years.</p>
-        <p>Every framed piece is one of a kind. I find vintage, second-hand frames, clean them up and pair each one with the wildlife photograph that suits it best.</p>
-        <p>I also offer small and large prints that come in a white mount, ready to frame at home.</p>
-        <p>I am not fully set up to accept and post orders through the website, but please do enquire with the form at the bottom, message me on Instagram (@chrispackerphotography) or send me an e-mail directly (chrispackerphotography@gmail.com)</p>
-        <a class="hero-cta" href="#gallery">View the gallery &darr;</a>
+
+      <!-- ROTATING FEATURED PHOTOGRAPHS -->
+      <div class="featured" id="featured" hidden>
+        <div class="featured-stage"></div>
+        <div class="featured-controls" hidden>
+          <button type="button" data-featured-prev aria-label="Previous featured photograph">&#8249;</button>
+          <span class="featured-caption"></span>
+          <button type="button" data-featured-next aria-label="Next featured photograph">&#8250;</button>
+          <button type="button" data-featured-pause>Pause</button>
+        </div>
       </div>
 
+      <!-- ABOUT ME -->
+      <div class="hero-about">
+        <span class="hero-kicker">Behind the lens</span>
+        <h1>Hello, I’m Chris.</h1>
+
+        <p>Hello! I’m Chris, a wildlife photographer based in Westcliff-on-Sea, Essex. Welcome to my gallery of photos and prints that I have been working on and exhibiting at local craft markets over the last couple of years.</p>
+
+        <p>Every framed piece is one of a kind. I find vintage, second-hand frames, clean them up and pair each one with the wildlife photograph that suits it best.</p>
+
+        <p>I also offer small and large prints that come in a white mount, ready to frame at home.</p>
+
+        <p>I am not fully set up to accept and post orders through the website, but please do enquire with the form at the bottom, message me on Instagram (@chrispackerphotography) or send me an e-mail directly (chrispackerphotography@gmail.com)</p>
+
+        <a class="hero-cta" href="#gallery">View the gallery &darr;</a>
+      </div>
+    </div>
+
+    <!-- UPCOMING MARKETS -->
+    <div class="markets-band">
       <div class="markets">
         <h2>Upcoming markets</h2>
         <!-- Edit, add or delete the <li> lines below. Delete a line once the market has passed. -->
@@ -45,6 +70,7 @@
       </div>
     </div>
   </div>
+
 
  <!-- INSTAGRAM -->
   <section id="instagram" aria-labelledby="insta-h">
