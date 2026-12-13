@@ -8,7 +8,7 @@
     { file: 'Red Deer Insta-1-2.jpg', title: 'Red Deer Rut' },
     { file: 'Leopard Hunt-1.jpg', title: 'Leopard Hunt' },
     { file: 'Moody Safari Insta-1.jpg', title: 'Young Zebra' },
-    { file: 'Moody Safari Insta-5', title: 'Baboon' },
+    { file: 'Moody Safari Insta-5.jpg', title: 'Baboon' },
   ];
 
   const root = document.getElementById('featured');
