@@ -2,9 +2,9 @@
 (() => {
   // Edit this list to match your uploaded filenames exactly.
   const photos = [
-    { file: 'Fox Cub.jpg', title: 'Fox Cub' },
-    { file: 'Puffin.jpg', title: 'Puffin' },
-    { file: 'Barn Owl.jpg', title: 'Barn Owl' },
+    { file: 'Fox Cub EWT.jpg', title: 'Fox Cub' },
+    { file: 'Puffin Insta-9.jpg', title: 'Puffin Portrait' },
+    { file: 'Kingfisher Insta-5.jpg', title: 'Kingfisher Portraint' },
   ];
 
   const root = document.getElementById('featured');
@@ -35,7 +35,7 @@
     pause.textContent = paused ? 'Play' : 'Pause';
 
     if (!paused && slides.length > 1)
-      timer = setInterval(() => show(current + 1), 7000);
+      timer = setInterval(() => show(current + 1), 5000);
   }
 
   root.querySelector('[data-featured-prev]').addEventListener('click', () => {
