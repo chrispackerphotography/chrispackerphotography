@@ -1,5 +1,5 @@
 /* Homepage only: loaded after style.css */
-.site-header { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 1.25rem 1.2rem; background: #09230e; }
+.site-header { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 1.25rem 1.2rem; background: var(--green); }
 .site-header .brand { display: block; width: min(320px, 85vw); }
 .site-header .brand img { width: 100%; height: auto; }
 .site-header nav { justify-content: center; border-top: 1px solid rgba(243,239,230,.2); padding-top: 1rem; width: min(100%, 1000px); gap: .8rem 2rem; }
